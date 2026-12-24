@@ -31,7 +31,9 @@ export default function DashboardLayout({ children }) {
     <div className="mx-auto max-w-5xl p-4 md:flex md:gap-8">
       <aside className="mb-6 flex gap-4 md:w-40 md:flex-col">
         <Link href="/dashboard">Home</Link>
+        {user.role === 'player' && <Link href="/dashboard/player/bookings">My bookings</Link>}
         {user.role === 'owner' && <Link href="/dashboard/owner/turfs">My turfs</Link>}
+        {user.role === 'owner' && <Link href="/dashboard/owner/bookings">Bookings</Link>}
         {user.role === 'admin' && <Link href="/dashboard/admin/users">Users</Link>}
       </aside>
       <main className="flex-1">{children}</main>
