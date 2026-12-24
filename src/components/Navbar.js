@@ -17,7 +17,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="flex items-center justify-between bg-green-800 p-4 text-white">
+    <nav className="flex flex-wrap items-center justify-between gap-2 bg-green-800 p-4 text-white">
       <Link href="/" className="text-xl font-bold">TurfTime</Link>
       {user ? (
         <div className="flex gap-4">
