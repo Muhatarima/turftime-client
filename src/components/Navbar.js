@@ -1,24 +1,18 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { getData, sendData } from '@/lib/api';
 
 export default function Navbar() {
   const [user, setUser] = useState(null);
 
   // Ask the server who is logged in
   useEffect(() => {
-    async function loadUser() {
-      const res = await fetch('/api/auth/me');
-      if (res.ok) {
-        const data = await res.json();
-        setUser(data.user);
-      }
-    }
-    loadUser();
+    getData('/auth/me').then((data) => setUser(data.user));
   }, []);
 
   async function handleLogout() {
-    await fetch('/api/auth/logout', { method: 'POST' });
+    await sendData('/auth/logout', 'POST');
     window.location.href = '/';
   }
 
@@ -28,6 +22,7 @@ export default function Navbar() {
       {user ? (
         <div className="flex gap-4">
           <span>{user.name}</span>
+          <Link href="/dashboard">Dashboard</Link>
           <button onClick={handleLogout}>Logout</button>
         </div>
       ) : (

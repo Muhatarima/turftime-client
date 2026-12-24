@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { sendData } from '@/lib/api';
 
 export default function RegisterPage() {
   const [error, setError] = useState('');
@@ -16,11 +17,7 @@ export default function RegisterPage() {
       role: form.role.value,
     };
 
-    const res = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newUser),
-    });
+    const res = await sendData('/auth/register', 'POST', newUser);
     const data = await res.json();
 
     if (res.ok) {

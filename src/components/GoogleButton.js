@@ -1,21 +1,19 @@
 'use client';
 import { useState } from 'react';
 import { GoogleLogin, GoogleOAuthProvider } from '@react-oauth/google';
+import { sendData } from '@/lib/api';
+import { goAfterLogin } from '@/lib/goAfterLogin';
 
 export default function GoogleButton() {
   const [error, setError] = useState('');
 
   // Google gives us a credential, and our server checks if it is real
   async function handleGoogle(response) {
-    const res = await fetch('/api/auth/google', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ credential: response.credential }),
-    });
+    const res = await sendData('/auth/google', 'POST', { credential: response.credential });
     const data = await res.json();
 
     if (res.ok) {
-      window.location.href = '/';
+      goAfterLogin();
     } else {
       setError(data.message);
     }

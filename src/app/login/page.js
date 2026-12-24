@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
 import GoogleButton from '@/components/GoogleButton';
+import { sendData } from '@/lib/api';
+import { goAfterLogin } from '@/lib/goAfterLogin';
 
 export default function LoginPage() {
   const [error, setError] = useState('');
@@ -13,16 +15,11 @@ export default function LoginPage() {
       password: form.password.value,
     };
 
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(user),
-    });
+    const res = await sendData('/auth/login', 'POST', user);
     const data = await res.json();
 
     if (res.ok) {
-      // Reload the site so the navbar shows the user's name
-      window.location.href = '/';
+      goAfterLogin();
     } else {
       setError(data.message);
     }
