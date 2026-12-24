@@ -18,7 +18,7 @@ export default function Home() {
       <section className="-mt-28 bg-[url(/turf.jpg)] bg-cover bg-center">
         <div className="bg-linear-to-b from-black/20 via-transparent to-[#0b120f]">
           <div className="mx-auto flex min-h-screen max-w-6xl flex-col justify-center gap-10 px-4 pt-32 pb-10">
-            <h1 className="text-5xl leading-tight sm:text-7xl md:text-8xl">Book a turf<br />by the hour</h1>
+            <h1 className="text-5xl leading-tight sm:text-7xl md:text-8xl">Book Your<br />Game Time</h1>
 
             <p className="max-w-xs border-l border-white bg-white/10 p-4 text-sm backdrop-blur md:self-end">
               Find a football turf near you, see which hours are free and pay online.

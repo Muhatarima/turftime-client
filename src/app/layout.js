@@ -6,7 +6,7 @@ const titleFont = Playfair_Display({ subsets: ['latin'], variable: '--font-title
 
 export const metadata = {
   title: 'TurfTime',
-  description: 'Book a turf by the hour',
+  description: 'Book Your Game Time',
 };
 
 export default function RootLayout({ children }) {
