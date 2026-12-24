@@ -21,12 +21,14 @@ export default function Navbar() {
       <Link href="/" className="text-xl font-bold">TurfTime</Link>
       {user ? (
         <div className="flex gap-4">
+          <Link href="/turfs">Turfs</Link>
           <span>{user.name}</span>
           <Link href="/dashboard">Dashboard</Link>
           <button onClick={handleLogout}>Logout</button>
         </div>
       ) : (
         <div className="flex gap-4">
+          <Link href="/turfs">Turfs</Link>
           <Link href="/login">Login</Link>
           <Link href="/register">Register</Link>
         </div>
