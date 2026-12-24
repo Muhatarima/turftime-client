@@ -3,7 +3,7 @@ const nextConfig = {
   // Send every /api request to our Express server
   async rewrites() {
     return [
-      { source: "/api/:path*", destination: "http://localhost:5000/api/:path*" },
+      { source: "/api/:path*", destination: `${process.env.API_URL}/api/:path*` },
     ];
   },
   turbopack: {
