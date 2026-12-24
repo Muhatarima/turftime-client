@@ -13,10 +13,10 @@ export default function PaymentsPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Payments</h1>
+      <h1 className="mb-4 text-3xl">Payments</h1>
       {payments.length === 0 && <p>No payments yet.</p>}
       {payments.map((payment) => (
-        <div key={payment.id} className="mb-3 rounded border p-3">
+        <div key={payment.id} className="mb-3 border p-3">
           <p className="font-bold">{payment.amount} taka, {payment.status}</p>
           <p>{payment.player_name} for {payment.turf_name}</p>
           <p className="text-sm break-all">{payment.tran_id}</p>

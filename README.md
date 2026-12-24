@@ -59,3 +59,7 @@ And run:
 
     npm install
     npm run dev
+
+## Photo and font
+
+The turf photo is by [Abigail Keenan on Unsplash](https://unsplash.com/photos/group-of-people-playing-soccer-on-soccer-field-8-s5QuUBtyM) (free Unsplash License). The title font is Playfair Display from Google Fonts.

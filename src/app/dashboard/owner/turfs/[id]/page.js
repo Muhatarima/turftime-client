@@ -16,7 +16,7 @@ export default function EditTurfPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Edit turf</h1>
+      <h1 className="mb-4 text-3xl">Edit turf</h1>
       <TurfForm turf={turf} />
     </div>
   );

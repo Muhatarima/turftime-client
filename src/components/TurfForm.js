@@ -40,32 +40,32 @@ export default function TurfForm({ turf }) {
     <form onSubmit={handleSubmit} className="flex max-w-md flex-col gap-4">
       <label>
         Name
-        <input name="name" defaultValue={turf?.name} required className="w-full rounded border p-2" />
+        <input name="name" defaultValue={turf?.name} required className="w-full border p-2" />
       </label>
       <label>
         City
-        <select name="city" defaultValue={turf?.city} className="w-full rounded border p-2">
+        <select name="city" defaultValue={turf?.city} className="w-full border p-2">
           {cities.map((city) => <option key={city}>{city}</option>)}
         </select>
       </label>
       <label>
         Address
-        <input name="address" defaultValue={turf?.address} required className="w-full rounded border p-2" />
+        <input name="address" defaultValue={turf?.address} required className="w-full border p-2" />
       </label>
       <label>
         Price for one hour (taka)
-        <input name="price" type="number" min="100" max="50000" defaultValue={turf?.price} required className="w-full rounded border p-2" />
+        <input name="price" type="number" min="100" max="50000" defaultValue={turf?.price} required className="w-full border p-2" />
       </label>
       <label>
         Opening hour (6 means 6 AM)
-        <input name="open_hour" type="number" min="0" max="23" defaultValue={turf?.open_hour} required className="w-full rounded border p-2" />
+        <input name="open_hour" type="number" min="0" max="23" defaultValue={turf?.open_hour} required className="w-full border p-2" />
       </label>
       <label>
         Closing hour (22 means 10 PM)
-        <input name="close_hour" type="number" min="1" max="24" defaultValue={turf?.close_hour} required className="w-full rounded border p-2" />
+        <input name="close_hour" type="number" min="1" max="24" defaultValue={turf?.close_hour} required className="w-full border p-2" />
       </label>
-      {error && <p className="text-red-600">{error}</p>}
-      <button className="rounded bg-green-700 p-2 text-white">Save</button>
+      {error && <p className="text-red-400">{error}</p>}
+      <button className="bg-white p-2 font-bold text-black">Save</button>
     </form>
   );
 }

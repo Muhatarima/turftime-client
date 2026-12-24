@@ -1,5 +1,8 @@
+import { Playfair_Display } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import './globals.css';
+
+const titleFont = Playfair_Display({ subsets: ['latin'], variable: '--font-title' });
 
 export const metadata = {
   title: 'TurfTime',
@@ -8,7 +11,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={titleFont.variable}>
       <body>
         <Navbar />
         {children}

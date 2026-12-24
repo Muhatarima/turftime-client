@@ -40,11 +40,11 @@ export default function MyBookingsPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">My bookings</h1>
+      <h1 className="mb-4 text-3xl">My bookings</h1>
       <p className="mb-4">Pay within 15 minutes to keep your booking.</p>
       {bookings.length === 0 && <p>You have no bookings yet.</p>}
       {bookings.map((booking) => (
-        <div key={booking.id} className="mb-3 rounded border p-3">
+        <div key={booking.id} className="mb-3 border p-3">
           <p className="font-bold">{booking.turf_name}</p>
           <p>{booking.date}, {showHour(booking.hour)} to {showHour(booking.hour + 1)}</p>
           <p>{booking.price} taka</p>
@@ -53,16 +53,16 @@ export default function MyBookingsPage() {
           {booking.payment_status && <p>Payment: {booking.payment_status}</p>}
           <div className="mt-2 flex gap-2">
             {booking.status !== 'cancelled' && (
-              <button onClick={() => handleNote(booking)} className="rounded border px-3 py-1">Edit note</button>
+              <button onClick={() => handleNote(booking)} className="border px-3 py-1">Edit note</button>
             )}
             {booking.status === 'pending' && (
-              <button onClick={() => handlePay(booking.id)} className="rounded bg-green-700 px-3 py-1 text-white">Pay now</button>
+              <button onClick={() => handlePay(booking.id)} className="bg-white px-3 py-1 font-bold text-black">Pay now</button>
             )}
             {booking.status === 'pending' && (
-              <button onClick={() => changeBooking(`/bookings/${booking.id}/cancel`, 'PATCH')} className="rounded border px-3 py-1 text-red-600">Cancel</button>
+              <button onClick={() => changeBooking(`/bookings/${booking.id}/cancel`, 'PATCH')} className="border px-3 py-1 text-red-400">Cancel</button>
             )}
             {booking.status === 'cancelled' && (
-              <button onClick={() => changeBooking(`/bookings/${booking.id}`, 'DELETE')} className="rounded border px-3 py-1 text-red-600">Delete</button>
+              <button onClick={() => changeBooking(`/bookings/${booking.id}`, 'DELETE')} className="border px-3 py-1 text-red-400">Delete</button>
             )}
           </div>
         </div>

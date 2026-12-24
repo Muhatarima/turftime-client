@@ -21,9 +21,9 @@ export default function GoogleButton() {
 
   return (
     <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}>
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex flex-col items-center gap-2 scheme-light">
         <GoogleLogin onSuccess={handleGoogle} onError={() => setError('Google login failed')} />
-        {error && <p className="text-red-600">{error}</p>}
+        {error && <p className="text-red-400">{error}</p>}
       </div>
     </GoogleOAuthProvider>
   );

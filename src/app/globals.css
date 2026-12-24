@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-title);
+}
+
+@layer base {
+  body {
+    background: #0b120f;
+    color: white;
+    color-scheme: dark; /* dark date picker and select boxes */
+  }
+
+  * {
+    border-color: #ffffff33;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1, h2 {
+    font-family: var(--font-title);
+  }
+}

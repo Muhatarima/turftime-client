@@ -19,20 +19,20 @@ export default function UsersPage() {
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Users</h1>
+      <h1 className="mb-4 text-3xl">Users</h1>
       {users.map((user) => (
-        <div key={user.id} className="mb-3 flex flex-wrap items-center gap-3 rounded border p-3">
+        <div key={user.id} className="mb-3 flex flex-wrap items-center gap-3 border p-3">
           <p className="flex-1">{user.name}<br />{user.email}</p>
           <select
             value={user.role}
             onChange={(e) => changeUser(`/users/${user.id}/role`, { role: e.target.value })}
-            className="rounded border p-2"
+            className="border p-2"
           >
             <option value="player">Player</option>
             <option value="owner">Owner</option>
             <option value="admin">Admin</option>
           </select>
-          <button onClick={() => changeUser(`/users/${user.id}/block`)} className="rounded border p-2">
+          <button onClick={() => changeUser(`/users/${user.id}/block`)} className="border p-2">
             {user.is_blocked ? 'Unblock' : 'Block'}
           </button>
         </div>

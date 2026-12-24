@@ -17,20 +17,20 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="flex flex-wrap items-center justify-between gap-2 bg-green-800 p-4 text-white">
-      <Link href="/" className="text-xl font-bold">TurfTime</Link>
+    <nav className="flex flex-wrap items-center justify-between gap-2 relative z-10 mx-auto min-h-28 max-w-6xl px-4 text-sm">
+      <Link href="/" className="font-serif text-2xl">TurfTime</Link>
       {user ? (
-        <div className="flex gap-4">
+        <div className="flex items-center gap-5">
           <Link href="/turfs">Turfs</Link>
           <span>{user.name}</span>
           <Link href="/dashboard">Dashboard</Link>
-          <button onClick={handleLogout}>Logout</button>
+          <button onClick={handleLogout} className="bg-white px-4 py-2 font-bold text-black">Logout</button>
         </div>
       ) : (
-        <div className="flex gap-4">
+        <div className="flex items-center gap-5">
           <Link href="/turfs">Turfs</Link>
           <Link href="/login">Login</Link>
-          <Link href="/register">Register</Link>
+          <Link href="/register" className="bg-white px-4 py-2 font-bold text-black">Register</Link>
         </div>
       )}
     </nav>

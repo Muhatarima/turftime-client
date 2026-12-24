@@ -28,11 +28,11 @@ export default function LoginPage() {
   return (
     <main>
       <form onSubmit={handleSubmit} className="mx-auto mt-10 flex max-w-sm flex-col gap-4 p-4">
-        <h1 className="text-2xl font-bold">Login</h1>
-        <input name="email" type="email" placeholder="Email" required className="rounded border p-2" />
-        <input name="password" type="password" placeholder="Password" required className="rounded border p-2" />
-        {error && <p className="text-red-600">{error}</p>}
-        <button className="rounded bg-green-700 p-2 text-white">Login</button>
+        <h1 className="text-3xl">Login</h1>
+        <input name="email" type="email" placeholder="Email" required className="border p-2" />
+        <input name="password" type="password" placeholder="Password" required className="border p-2" />
+        {error && <p className="text-red-400">{error}</p>}
+        <button className="bg-white p-2 font-bold text-black">Login</button>
       </form>
       <GoogleButton />
     </main>

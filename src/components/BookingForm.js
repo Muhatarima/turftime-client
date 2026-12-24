@@ -50,7 +50,7 @@ export default function BookingForm({ turf }) {
     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
       <label>
         Date
-        <input type="date" min={today} value={date} onChange={handleDate} className="block rounded border p-2" />
+        <input type="date" min={today} value={date} onChange={handleDate} className="block border p-2" />
       </label>
 
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
@@ -60,16 +60,16 @@ export default function BookingForm({ turf }) {
             type="button"
             disabled={bookedHours.includes(h)}
             onClick={() => setHour(h)}
-            className={`rounded border p-2 disabled:bg-gray-200 disabled:line-through ${h === hour ? 'bg-green-700 text-white' : ''}`}
+            className={`border p-2 disabled:line-through disabled:opacity-30 ${h === hour ? 'bg-white font-bold text-black' : ''}`}
           >
             {showHour(h)}
           </button>
         ))}
       </div>
 
-      <input name="note" placeholder="Note for the owner (optional)" className="rounded border p-2" />
-      {error && <p className="text-red-600">{error}</p>}
-      <button className="rounded bg-green-700 p-2 text-white">Book this hour</button>
+      <input name="note" placeholder="Note for the owner (optional)" className="border p-2" />
+      {error && <p className="text-red-400">{error}</p>}
+      <button className="bg-white p-2 font-bold text-black">Book this hour</button>
     </form>
   );
 }

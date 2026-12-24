@@ -15,11 +15,11 @@ export default function DashboardPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">Hello, {user.name}</h1>
+      <h1 className="text-3xl">Hello, {user.name}</h1>
       <p className="mt-2">Your role: {user.role}</p>
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         {Object.keys(stats).map((title) => (
-          <div key={title} className="rounded border p-4">
+          <div key={title} className="border p-4">
             <p className="text-2xl font-bold">{stats[title]}</p>
             <p>{title}</p>
           </div>

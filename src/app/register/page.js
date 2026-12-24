@@ -29,16 +29,16 @@ export default function RegisterPage() {
 
   return (
     <form onSubmit={handleSubmit} className="mx-auto mt-10 flex max-w-sm flex-col gap-4 p-4">
-      <h1 className="text-2xl font-bold">Create an account</h1>
-      <input name="name" placeholder="Name" required className="rounded border p-2" />
-      <input name="email" type="email" placeholder="Email" required className="rounded border p-2" />
-      <input name="password" type="password" placeholder="Password (6 or more characters)" minLength={6} required className="rounded border p-2" />
-      <select name="role" className="rounded border p-2">
+      <h1 className="text-3xl">Create an account</h1>
+      <input name="name" placeholder="Name" required className="border p-2" />
+      <input name="email" type="email" placeholder="Email" required className="border p-2" />
+      <input name="password" type="password" placeholder="Password (6 or more characters)" minLength={6} required className="border p-2" />
+      <select name="role" className="border p-2">
         <option value="player">I want to play</option>
         <option value="owner">I own a turf</option>
       </select>
-      {error && <p className="text-red-600">{error}</p>}
-      <button className="rounded bg-green-700 p-2 text-white">Register</button>
+      {error && <p className="text-red-400">{error}</p>}
+      <button className="bg-white p-2 font-bold text-black">Register</button>
     </form>
   );
 }
