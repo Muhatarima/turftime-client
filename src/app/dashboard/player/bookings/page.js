@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { getData, sendChange } from '@/lib/api';
+import { getData, sendChange, sendData } from '@/lib/api';
 import { showHour } from '@/lib/turf';
 
 export default function MyBookingsPage() {
@@ -24,11 +24,24 @@ export default function MyBookingsPage() {
     }
   }
 
+  async function handlePay(id) {
+    const res = await sendData(`/payments/start/${id}`, 'POST');
+    const data = await res.json();
+
+    if (res.ok) {
+      // Go to the SSLCommerz payment page
+      window.location.href = data.url;
+    } else {
+      alert(data.message);
+    }
+  }
+
   if (!bookings) return <p>Loading...</p>;
 
   return (
     <div>
       <h1 className="mb-4 text-2xl font-bold">My bookings</h1>
+      <p className="mb-4">Pay within 15 minutes to keep your booking.</p>
       {bookings.length === 0 && <p>You have no bookings yet.</p>}
       {bookings.map((booking) => (
         <div key={booking.id} className="mb-3 rounded border p-3">
@@ -37,9 +50,13 @@ export default function MyBookingsPage() {
           <p>{booking.price} taka</p>
           {booking.note && <p>Note: {booking.note}</p>}
           <p>Status: {booking.status}</p>
+          {booking.payment_status && <p>Payment: {booking.payment_status}</p>}
           <div className="mt-2 flex gap-2">
             {booking.status !== 'cancelled' && (
               <button onClick={() => handleNote(booking)} className="rounded border px-3 py-1">Edit note</button>
+            )}
+            {booking.status === 'pending' && (
+              <button onClick={() => handlePay(booking.id)} className="rounded bg-green-700 px-3 py-1 text-white">Pay now</button>
             )}
             {booking.status === 'pending' && (
               <button onClick={() => changeBooking(`/bookings/${booking.id}/cancel`, 'PATCH')} className="rounded border px-3 py-1 text-red-600">Cancel</button>

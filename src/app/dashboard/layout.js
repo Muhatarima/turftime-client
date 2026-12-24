@@ -35,6 +35,7 @@ export default function DashboardLayout({ children }) {
         {user.role === 'owner' && <Link href="/dashboard/owner/turfs">My turfs</Link>}
         {user.role === 'owner' && <Link href="/dashboard/owner/bookings">Bookings</Link>}
         {user.role === 'admin' && <Link href="/dashboard/admin/users">Users</Link>}
+        {user.role === 'admin' && <Link href="/dashboard/admin/payments">Payments</Link>}
       </aside>
       <main className="flex-1">{children}</main>
     </div>
